@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffd3e2">
+<title>Mein Blindbox-Regal</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Mein Blindbox-Regal</h1>
+  <p id="total" class="total">Lädt …</p>
+</header>
+
+<nav class="tabs" aria-label="Bereiche">
+  <a href="#regal">Regal</a>
+  <a href="#katalog">Katalog</a>
+  <a href="#wunschliste">Wunschliste</a>
+</nav>
+
+<main>
+  <div class="tools">
+    <fieldset id="lines" class="lines"><legend class="sr">Reihe</legend></fieldset>
+    <label id="searchbox" class="search"><span class="sr">Figur oder Serie suchen</span>
+      <input id="search" type="search" placeholder="Figur oder Serie suchen" autocomplete="off">
+    </label>
+  </div>
+  <div id="view"></div>
+</main>
+
+<footer>
+  <p id="status" role="status"></p>
+  <button id="keybutton" class="quiet" type="button">Bearbeiten freischalten</button>
+  <p>Private Fanseite ohne Verbindung zu POP MART. Figuren, Namen und Produktfotos gehören POP MART und den jeweiligen Künstlern. Bildquellen: POP MART, The Toy Pool, TOYSEZ.</p>
+</footer>
+
+<dialog id="figure" aria-labelledby="fig-name">
+  <button class="close" type="button" data-close aria-label="Schließen">✕</button>
+  <div id="fig-body"></div>
+</dialog>
+
+<dialog id="key" aria-labelledby="key-title">
+  <button class="close" type="button" data-close aria-label="Schließen">✕</button>
+  <h2 id="key-title">Bearbeiten freischalten</h2>
+  <div id="key-off">
+    <p>Damit nur du etwas ändern kannst, braucht dieses Gerät einmalig einen Schlüssel von GitHub.</p>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Neuen Schlüssel bei GitHub anlegen</a> (im Konto, dem die Seite gehört).</li>
+      <li>Unter „Repository access“ <b>Only select repositories</b> und dann <b>blindbox-regal</b> wählen.</li>
+      <li>Unter „Permissions“ <b>Contents</b> hinzufügen und auf <b>Read and write</b> stellen.</li>
+      <li>Schlüssel erzeugen, kopieren und hier einfügen.</li>
+    </ol>
+    <form id="keyform">
+      <label for="keyinput">Schlüssel</label>
+      <input id="keyinput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+      <p id="keyerror" class="error" role="alert"></p>
+      <button class="main" type="submit">Freischalten</button>
+    </form>
+    <p class="small">Der Schlüssel bleibt nur auf diesem Gerät gespeichert.</p>
+  </div>
+  <div id="key-on" hidden>
+    <p>Dieses Gerät ist freigeschaltet.</p>
+    <button id="keyremove" class="quiet" type="button">Schlüssel von diesem Gerät entfernen</button>
+  </div>
+</dialog>
+
+<noscript>Für das Regal muss JavaScript eingeschaltet sein.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
