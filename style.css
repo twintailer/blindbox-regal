@@ -113,8 +113,14 @@ dialog { width: min(27rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5r
 dialog::backdrop { background: rgb(75 15 46 / .55); }
 dialog h2 { font-size: 1.625rem; line-height: 1.15; }
 .close { position: sticky; top: 0; z-index: 1; float: right; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--sky); font-weight: 700; }
-.big { clear: both; padding-top: .75rem; }
-.big .pic { border-radius: 1.25rem; border: 4px solid var(--line); margin-bottom: 1rem; }
+#figure { touch-action: pan-y pinch-zoom; overflow-x: hidden; }
+.big { position: relative; clear: both; padding-top: .75rem; margin-bottom: 1rem; }
+.big .pic { border-radius: 1.25rem; border: 4px solid var(--line); }
+.step { position: absolute; top: calc(50% + .375rem); z-index: 1; display: grid; place-items: center; width: 3rem; height: 3rem; margin-top: -1.5rem; padding: 0; border: 3px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--line); touch-action: manipulation; }
+.step.prev { left: -.9rem; }
+.step.next { right: -.9rem; }
+.step:active { background: var(--line); color: #fff; }
+@media (hover: hover) { .step:hover { background: var(--line); color: #fff; } }
 .actions { display: grid; gap: .6rem; margin-top: 1.1rem; }
 .actions .main[aria-pressed=false] { background: #fff; color: var(--pink); }
 .note { margin-top: .75rem; font-weight: 700; }
@@ -140,7 +146,10 @@ footer { display: grid; justify-items: center; gap: 1rem; max-width: 42rem; marg
   .grid { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.5rem 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .card[data-owned=true] .own[aria-pressed=true], .actions [aria-pressed=true] { animation: pop .32s cubic-bezier(.3, 1.6, .5, 1); }
+  .card[data-owned=true] .own[aria-pressed=true], [data-direction=""] .actions [aria-pressed=true] { animation: pop .32s cubic-bezier(.3, 1.6, .5, 1); }
   .pic img { transition: filter .35s; }
+  [data-direction=next] .big .pic > :first-child { animation: slide .22s ease-out; --from: 18%; }
+  [data-direction=prev] .big .pic > :first-child { animation: slide .22s ease-out; --from: -18%; }
+  @keyframes slide { from { transform: translateX(var(--from)); opacity: 0; } }
   @keyframes pop { from { transform: scale(.8); } }
 }

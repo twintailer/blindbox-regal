@@ -140,11 +140,32 @@ function refresh(id) {
 
 /* ---------- Einzelansicht ---------- */
 
-function figureDialog(id) {
+let browse = [], shown; // Reihenfolge beim Öffnen festhalten, damit die Liste beim Blättern nicht wegrutscht
+
+function openFigure(id) {
+  browse = [...document.querySelectorAll('#view [data-look]')].map(el => el.dataset.look);
+  document.querySelectorAll('.step').forEach(b => { b.hidden = browse.length < 2; });
+  figureDialog(id);
+  $('#figure').showModal();
+}
+
+const neighbour = by => browse[(browse.indexOf(shown) + by + browse.length) % browse.length];
+
+function step(by) {
+  if (browse.length < 2) return;
+  figureDialog(neighbour(by), by > 0 ? 'next' : 'prev');
+  const ahead = figures.get(neighbour(by));
+  if (!ahead.noimg) new Image().src = `img/${ahead.id}.webp`;
+}
+
+function figureDialog(id, direction = '') {
   const f = figures.get(id);
+  shown = id;
+  $('#figure').dataset.direction = direction;
+  $('#fig-stage').dataset.line = f.series.line;
+  $('#fig-pic').innerHTML = picture(f, 480) + secretTag(f);
+  if ($('#fig-name').textContent !== f.name) $('#fig-name').textContent = f.name;
   $('#fig-body').innerHTML = `
-    <div class="big" data-line="${f.series.line}"><span class="pic">${picture(f, 480)}${secretTag(f)}</span></div>
-    <h2 id="fig-name">${esc(f.name)}</h2>
     <p>${LINES[f.series.line]}, ${esc(f.series.name)}, ${f.series.year}</p>
     ${key ? `<div class="actions">
       <button type="button" class="main" data-own="${esc(id)}" aria-pressed="${has(id)}">${has(id) ? '✓ Hab ich' : 'Hab ich'}</button>
@@ -214,15 +235,30 @@ async function pull() {
 const today = () => new Date().toLocaleDateString('sv');
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-own],[data-wish],[data-look],[data-close]');
+  const t = e.target.closest('[data-own],[data-wish],[data-look],[data-step],[data-close]');
   if (!t) return;
   const { own, wish, look } = t.dataset;
   if (own) change(own, has(own) ? { owned: null } : { owned: today(), wish: null });
   else if (wish) change(wish, { wish: wished(wish) ? null : today() });
-  else if (look) { figureDialog(look); $('#figure').showModal(); }
+  else if (look) openFigure(look);
+  else if (t.dataset.step) step(Number(t.dataset.step));
   else t.closest('dialog').close();
 });
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+document.addEventListener('keydown', e => {
+  if (!$('#figure').open || e.altKey || e.ctrlKey || e.metaKey) return;
+  const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (by) { e.preventDefault(); step(by); }
+});
+
+let swipe = null;
+$('#figure').addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+$('#figure').addEventListener('touchend', e => {
+  if (!swipe) return;
+  const dx = e.changedTouches[0].clientX - swipe.clientX, dy = e.changedTouches[0].clientY - swipe.clientY;
+  swipe = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+});
 $('#figure').addEventListener('close', () => { if (tab() !== 'katalog') render(); });
 
 $('#view').addEventListener('toggle', e => {

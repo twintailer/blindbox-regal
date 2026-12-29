@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -43,6 +43,12 @@
 
 <dialog id="figure" aria-labelledby="fig-name">
   <button class="close" type="button" data-close aria-label="Schließen">✕</button>
+  <div id="fig-stage" class="big">
+    <button class="step prev" type="button" data-step="-1" aria-label="Vorherige Figur"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="fig-pic" class="pic"></span>
+    <button class="step next" type="button" data-step="1" aria-label="Nächste Figur"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <h2 id="fig-name" aria-live="polite"></h2>
   <div id="fig-body"></div>
 </dialog>
 
@@ -72,6 +78,6 @@
 </dialog>
 
 <noscript>Für das Regal muss JavaScript eingeschaltet sein.</noscript>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
