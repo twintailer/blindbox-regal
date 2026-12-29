@@ -1,4 +1,4 @@
-import { applyOps, dropSaved, empty, load, save } from './sync.js';
+import { applyOps, dropSaved, empty, load, save } from './sync.js?v=3';
 
 const LINES = { nyota: 'Nyota', skullpanda: 'Skullpanda', 'peach-riot': 'Peach Riot', azura: 'Azura' };
 const $ = sel => document.querySelector(sel);
@@ -20,6 +20,7 @@ let current = applyOps(saved, ops);
 
 const has = id => id in current.owned;
 const wished = id => id in current.wish;
+const skipped = id => id in current.skip && !has(id);
 const inLine = s => line === 'alle' || s.line === line;
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -35,10 +36,11 @@ const toggles = f => key ? `
   <span class="toggles">
     <button type="button" class="own" data-own="${esc(f.id)}" aria-pressed="${has(f.id)}" aria-label="${esc(f.name)}: Hab ich"><span aria-hidden="true">✓</span></button>
     <button type="button" class="wish" data-wish="${esc(f.id)}" aria-pressed="${wished(f.id)}" aria-label="${esc(f.name)}: Wunschliste"><span aria-hidden="true">♥</span></button>
+    <button type="button" class="skip" data-skip="${esc(f.id)}" aria-pressed="${skipped(f.id)}" aria-label="${esc(f.name)}: Will ich nicht haben"><span aria-hidden="true">✕</span></button>
   </span>` : '';
 
 const card = f => `
-  <li class="card" data-id="${esc(f.id)}" data-owned="${has(f.id)}" data-wished="${wished(f.id)}">
+  <li class="card" data-id="${esc(f.id)}" data-owned="${has(f.id)}" data-wished="${wished(f.id)}" data-skipped="${skipped(f.id)}">
     <button type="button" class="look" data-look="${esc(f.id)}">
       <span class="pic">${picture(f, 480)}${secretTag(f)}</span>
       <span class="name">${esc(f.name)}</span>
@@ -125,8 +127,10 @@ function refresh(id) {
   document.querySelectorAll(`.card[data-id="${CSS.escape(id)}"]`).forEach(el => {
     el.dataset.owned = has(id);
     el.dataset.wished = wished(id);
+    el.dataset.skipped = skipped(id);
     el.querySelector('.own')?.setAttribute('aria-pressed', has(id));
     el.querySelector('.wish')?.setAttribute('aria-pressed', wished(id));
+    el.querySelector('.skip')?.setAttribute('aria-pressed', skipped(id));
   });
   const s = figures.get(id).series;
   const row = document.querySelector(`[data-series="${CSS.escape(s.id)}"]`);
@@ -163,14 +167,16 @@ function figureDialog(id, direction = '') {
   shown = id;
   $('#figure').dataset.direction = direction;
   $('#fig-stage').dataset.line = f.series.line;
+  $('#fig-stage').dataset.skipped = skipped(id);
   $('#fig-pic').innerHTML = picture(f, 480) + secretTag(f);
   if ($('#fig-name').textContent !== f.name) $('#fig-name').textContent = f.name;
   $('#fig-body').innerHTML = `
     <p>${LINES[f.series.line]}, ${esc(f.series.name)}, ${f.series.year}</p>
     ${key ? `<div class="actions">
       <button type="button" class="main" data-own="${esc(id)}" aria-pressed="${has(id)}">${has(id) ? '✓ Hab ich' : 'Hab ich'}</button>
-      <button type="button" class="second" data-wish="${esc(id)}" aria-pressed="${wished(id)}">${wished(id) ? '♥ Auf der Wunschliste' : 'Auf die Wunschliste'}</button>
-    </div>` : `<p class="note">${has(id) ? '✓ Steht im Regal' : wished(id) ? '♥ Steht auf der Wunschliste' : 'Noch nicht in der Sammlung'}</p>`}`;
+      <button type="button" class="second" data-wish="${esc(id)}" aria-pressed="${wished(id)}">♥ Wunschliste</button>
+      <button type="button" class="second" data-skip="${esc(id)}" aria-pressed="${skipped(id)}">✕ Will ich nicht</button>
+    </div>` : `<p class="note">${has(id) ? '✓ Steht im Regal' : wished(id) ? '♥ Steht auf der Wunschliste' : skipped(id) ? '✕ Will ich nicht haben' : 'Noch nicht in der Sammlung'}</p>`}`;
 }
 
 /* ---------- Ändern und Speichern ---------- */
@@ -235,11 +241,12 @@ async function pull() {
 const today = () => new Date().toLocaleDateString('sv');
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-own],[data-wish],[data-look],[data-step],[data-close]');
+  const t = e.target.closest('[data-own],[data-wish],[data-skip],[data-look],[data-step],[data-close]');
   if (!t) return;
-  const { own, wish, look } = t.dataset;
-  if (own) change(own, has(own) ? { owned: null } : { owned: today(), wish: null });
-  else if (wish) change(wish, { wish: wished(wish) ? null : today() });
+  const { own, wish, skip, look } = t.dataset;
+  if (own) change(own, has(own) ? { owned: null } : { owned: today(), wish: null, skip: null });
+  else if (wish) change(wish, wished(wish) ? { wish: null } : { wish: today(), skip: null });
+  else if (skip) change(skip, skipped(skip) ? { skip: null } : { skip: today(), owned: null, wish: null });
   else if (look) openFigure(look);
   else if (t.dataset.step) step(Number(t.dataset.step));
   else t.closest('dialog').close();

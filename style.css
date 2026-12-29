@@ -57,7 +57,7 @@ main { max-width: 68rem; margin: 0 auto; padding: 1rem 1rem 3rem; min-height: 60
 .pic { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #fff; }
 .pic img, .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .noimg { display: grid; place-items: center; height: 100%; padding: 1rem; background: var(--board); color: var(--line); font-weight: 700; text-align: center; }
-.secret { position: absolute; left: .4rem; bottom: .4rem; padding: .1rem .55rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: .875rem; font-weight: 700; }
+.secret { position: absolute; z-index: 1; left: .4rem; bottom: .4rem; padding: .1rem .55rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: .875rem; font-weight: 700; }
 
 /* Regal: Figuren stehen auf durchgehenden Brettern */
 .shelf { margin-bottom: 2.5rem; }
@@ -95,10 +95,16 @@ progress::-moz-progress-bar { background: var(--line); }
 .card[data-owned=true] .state::before { content: '✓ Hab ich'; color: var(--line); font-weight: 700; }
 .card[data-owned=false][data-wished=true] .state::before { content: '♥ Wunsch'; color: var(--pink); font-weight: 700; }
 main > #view > .grid .card .pic img { filter: none; }
+.card[data-owned=false][data-skipped=true] .state::before { content: '✕ Will ich nicht'; color: var(--ink); font-weight: 700; }
+.card[data-skipped=true] .name { text-decoration: line-through; text-decoration-thickness: 2px; }
+#view .card[data-skipped=true] .pic img, [data-skipped=true] > .pic img { filter: grayscale(1) opacity(.5); }
+[data-skipped=true] .pic::after { content: ''; position: absolute; inset: 0; --x: #0000 calc(50% - 5px), #fff calc(50% - 5px) calc(50% - 3px), var(--ink) calc(50% - 3px) calc(50% + 3px), #fff calc(50% + 3px) calc(50% + 5px), #0000 calc(50% + 5px);
+  background: linear-gradient(to top right, var(--x)), linear-gradient(to bottom right, var(--x)); }
 
-.toggles { display: flex; gap: .5rem; margin-top: .4rem; }
+.toggles { display: flex; gap: .3rem; margin-top: .4rem; }
 .toggles button { flex: 1; height: 2.75rem; padding: 0; border: 2px solid var(--line); border-radius: 999px; background: #fff; color: var(--line); font-size: 1.25rem; line-height: 1; }
 .toggles .wish { --line: var(--pink); }
+.toggles .skip { --line: var(--ink); }
 .toggles button[aria-pressed=true] { background: var(--line); color: #fff; }
 
 .empty { display: grid; justify-items: center; gap: .5rem; padding: 3rem 1rem; text-align: center; }
@@ -121,7 +127,12 @@ dialog h2 { font-size: 1.625rem; line-height: 1.15; }
 .step.next { right: -.9rem; }
 .step:active { background: var(--line); color: #fff; }
 @media (hover: hover) { .step:hover { background: var(--line); color: #fff; } }
-.actions { display: grid; gap: .6rem; margin-top: 1.1rem; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.1rem; }
+.actions .main { grid-column: 1 / -1; }
+.actions .second { padding-inline: .25rem; font-size: 1rem; }
+.actions [data-skip] { border-color: var(--ink); color: var(--ink); }
+.actions .second[aria-pressed=true] { background: var(--pink); color: #fff; }
+.actions [data-skip][aria-pressed=true] { background: var(--ink); }
 .actions .main[aria-pressed=false] { background: #fff; color: var(--pink); }
 .note { margin-top: .75rem; font-weight: 700; }
 #key-off, #key-on { display: grid; gap: 1rem; margin-top: .75rem; }

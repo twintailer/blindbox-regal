@@ -4,13 +4,15 @@ const BRANCH = 'data';
 const API = `https://api.github.com/repos/${REPO}/contents/collection.json`;
 const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/collection.json`;
 
-export const empty = () => ({ owned: {}, wish: {} });
+const LISTS = ['owned', 'wish', 'skip'];
+export const empty = () => ({ owned: {}, wish: {}, skip: {} });
 
-// ops: { figurId: { owned?: Datum|null, wish?: Datum|null } } – null heißt "entfernen"
+// ops: { figurId: { owned|wish|skip: Datum|null } } – null heißt "entfernen"
 export function applyOps(collection, ops) {
-  const next = { owned: { ...collection.owned }, wish: { ...collection.wish } };
+  const next = { ...collection };
+  for (const list of LISTS) next[list] = { ...collection[list] };
   for (const [id, change] of Object.entries(ops)) {
-    for (const list of ['owned', 'wish']) {
+    for (const list of LISTS) {
       if (!(list in change)) continue;
       if (change[list]) next[list][id] = change[list];
       else delete next[list][id];
