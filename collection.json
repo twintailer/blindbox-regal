@@ -72,7 +72,10 @@
   "azura-fantasy-nature__powder-snow": "2026-12-29",
   "azura-spring-fantasy__dew-fairy": "2026-12-29",
   "azura-spring-fantasy__melting-river": "2026-12-29",
-  "nyota-sonderfiguren__love-comes-with-the-wind": "2027-01-01"
+  "nyota-sonderfiguren__love-comes-with-the-wind": "2027-01-01",
+  "peach-riot-sonderfiguren__gigi-sirens-song": "2027-01-01",
+  "peach-riot-sonderfiguren__frankie-sirens-song": "2027-01-01",
+  "peach-riot-sonderfiguren__poppy-sirens-song": "2027-01-01"
  },
  "wish": {
   "nyota-like-a-cat__fleeting-glow": "2026-12-29",
@@ -149,7 +152,8 @@
   "skullpanda-sonderfiguren__aisling": "2027-01-01",
   "skullpanda-gemischte-serien__navigating-in-dew-hand-in-hand": "2027-01-01",
   "skullpanda-gemischte-serien__tranquility-blossom-hand-in-hand": "2027-01-01",
-  "skullpanda-gemischte-serien__in-my-heart-ring-box-3": "2027-01-01"
+  "skullpanda-gemischte-serien__in-my-heart-ring-box-3": "2027-01-01",
+  "peach-riot-sonderfiguren__poppy-the-powerpuff-girls-action-figure": "2027-01-01"
  },
  "skip": {
   "nyota-chibi-maruko-chan__eat-well": "2026-12-29",
@@ -747,6 +751,12 @@
   "skullpanda-fruehe-sonderfiguren__big-baby-space-star": "2027-01-01",
   "skullpanda-fruehe-sonderfiguren__ugly-girl-unikat": "2027-01-01",
   "skullpanda-fruehe-sonderfiguren__vync-collab-unikat": "2027-01-01",
-  "skullpanda-fruehe-sonderfiguren__baby-mountain-christmas-party-set": "2027-01-01"
+  "skullpanda-fruehe-sonderfiguren__baby-mountain-christmas-party-set": "2027-01-01",
+  "peach-riot-sonderfiguren__gigi-the-powerpuff-girls-action-figure": "2027-01-01",
+  "peach-riot-sonderfiguren__frankie-the-powerpuff-girls-action-figure": "2027-01-01",
+  "peach-riot-sonderfiguren__gigi-a-la-mode": "2027-01-01",
+  "peach-riot-sonderfiguren__poppy-a-la-mode": "2027-01-01",
+  "peach-riot-sonderfiguren__frankie-a-la-mode": "2027-01-01",
+  "peach-riot-sonderfiguren__gigi-winter-break-action-figure": "2027-01-01"
  }
 }
