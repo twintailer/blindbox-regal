@@ -75,7 +75,10 @@
   "nyota-sonderfiguren__love-comes-with-the-wind": "2027-01-01",
   "peach-riot-sonderfiguren__gigi-sirens-song": "2027-01-01",
   "peach-riot-sonderfiguren__frankie-sirens-song": "2027-01-01",
-  "peach-riot-sonderfiguren__poppy-sirens-song": "2027-01-01"
+  "peach-riot-sonderfiguren__poppy-sirens-song": "2027-01-01",
+  "peach-riot-sonderfiguren__gigi-bloody-valentine": "2027-01-01",
+  "peach-riot-sonderfiguren__poppy-bloody-valentine": "2027-01-01",
+  "peach-riot-sonderfiguren__frankie-bloody-valentine": "2027-01-01"
  },
  "wish": {
   "nyota-like-a-cat__fleeting-glow": "2026-12-29",
@@ -153,7 +156,8 @@
   "skullpanda-gemischte-serien__navigating-in-dew-hand-in-hand": "2027-01-01",
   "skullpanda-gemischte-serien__tranquility-blossom-hand-in-hand": "2027-01-01",
   "skullpanda-gemischte-serien__in-my-heart-ring-box-3": "2027-01-01",
-  "peach-riot-sonderfiguren__poppy-the-powerpuff-girls-action-figure": "2027-01-01"
+  "peach-riot-sonderfiguren__poppy-the-powerpuff-girls-action-figure": "2027-01-01",
+  "peach-riot-sonderfiguren__poppy-winter-break-action-figure": "2027-01-01"
  },
  "skip": {
   "nyota-chibi-maruko-chan__eat-well": "2026-12-29",
@@ -757,6 +761,10 @@
   "peach-riot-sonderfiguren__gigi-a-la-mode": "2027-01-01",
   "peach-riot-sonderfiguren__poppy-a-la-mode": "2027-01-01",
   "peach-riot-sonderfiguren__frankie-a-la-mode": "2027-01-01",
-  "peach-riot-sonderfiguren__gigi-winter-break-action-figure": "2027-01-01"
+  "peach-riot-sonderfiguren__gigi-winter-break-action-figure": "2027-01-01",
+  "peach-riot-sonderfiguren__frankie-winter-break-action-figure": "2027-01-01",
+  "peach-riot-sonderfiguren__gigi-rainbow-riot": "2027-01-01",
+  "peach-riot-sonderfiguren__poppy-rainbow-riot": "2027-01-01",
+  "peach-riot-sonderfiguren__frankie-rainbow-riot": "2027-01-01"
  }
 }
