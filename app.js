@@ -1,4 +1,4 @@
-import { applyOps, dropSaved, empty, load, save } from './sync.js?v=3';
+import { applyOps, dropSaved, empty, load, save } from './sync.js?v=4';
 
 const LINES = { nyota: 'Nyota', skullpanda: 'Skullpanda', 'peach-riot': 'Peach Riot', azura: 'Azura' };
 const $ = sel => document.querySelector(sel);
@@ -8,8 +8,8 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* privater Modus */ } },
 };
 
-const series = await fetch('figures.json').then(r => r.json());
-const figures = new Map(series.flatMap(s => s.items.map(f => [f.id, { ...f, series: s }])));
+const series = await fetch('figures.json?v=4').then(r => r.json());
+const figures = new Map(series.flatMap(s => s.items.map(f => [f.id, { year: s.year, ...f, series: s }])));
 
 let key = store.get('regal-key', null);
 let saved = store.get('regal-stand', empty()); // letzter bekannter Stand vom Server
@@ -53,7 +53,7 @@ const count = s => s.items.filter(f => has(f.id)).length;
 function countText(s) {
   const secrets = s.items.filter(f => 'secret' in f).length;
   const n = count(s);
-  if (!n) return `${s.items.length - secrets} Figuren + ${plural(secrets, 'Secret', 'Secrets')}`;
+  if (!n) return `${s.items.length - secrets} Figuren${secrets ? ` + ${plural(secrets, 'Secret', 'Secrets')}` : ''}`;
   return n === s.items.length ? 'Komplett!' : `${n} von ${s.items.length} im Regal`;
 }
 
@@ -79,7 +79,7 @@ function catalogueView() {
   const matches = text => words.every(w => text.toLowerCase().includes(w));
   const rows = series.filter(inLine).map(s => {
     const head = `${LINES[s.line]} ${s.name} ${s.year}`;
-    return { s, items: matches(head) ? s.items : s.items.filter(f => matches(`${head} ${f.name}${'secret' in f ? ' secret' : ''}`)) };
+    return { s, items: matches(head) ? s.items : s.items.filter(f => matches(`${head} ${f.year ?? ''} ${f.name}${'secret' in f ? ' secret' : ''}`)) };
   }).filter(r => r.items.length);
   if (!rows.length) return `<div class="empty"><p>Nichts gefunden.</p><p>Prüf die Schreibweise oder wähl oben „Alle“.</p></div>`;
   const open = s => words.length ? rows.length <= 6 || rows[0].s === s : openSeries.has(s.id);
@@ -171,7 +171,7 @@ function figureDialog(id, direction = '') {
   $('#fig-pic').innerHTML = picture(f, 480) + secretTag(f);
   if ($('#fig-name').textContent !== f.name) $('#fig-name').textContent = f.name;
   $('#fig-body').innerHTML = `
-    <p>${LINES[f.series.line]}, ${esc(f.series.name)}, ${f.series.year}</p>
+    <p>${LINES[f.series.line]}, ${esc(f.series.name)}, ${f.year}</p>
     ${key ? `<div class="actions">
       <button type="button" class="main" data-own="${esc(id)}" aria-pressed="${has(id)}">${has(id) ? '✓ Hab ich' : 'Hab ich'}</button>
       <button type="button" class="second" data-wish="${esc(id)}" aria-pressed="${wished(id)}">♥ Wunschliste</button>

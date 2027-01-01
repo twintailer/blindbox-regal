@@ -30,6 +30,6 @@ await assert.rejects(save('k', {}), err => err.badKey);
 const series = JSON.parse(readFileSync(url('figures.json')));
 const items = series.flatMap(s => s.items);
 assert.equal(new Set(items.map(f => f.id)).size, items.length, 'IDs eindeutig');
-for (const s of series) assert.ok(s.items.some(f => 'secret' in f), `${s.id} hat ein Secret`);
+for (const s of series) assert.ok(s.special || s.items.some(f => 'secret' in f), `${s.id} hat ein Secret`);
 for (const f of items) assert.equal(existsSync(url(`img/${f.id}.webp`)), !f.noimg, f.id);
 console.log(`OK: ${series.length} Serien, ${items.length} Figuren, ${items.filter(f => f.noimg).length} ohne Foto`);
